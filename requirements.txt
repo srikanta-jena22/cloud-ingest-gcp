@@ -1,0 +1,7 @@
+streamlit
+pandas
+numpy
+google-cloud-storage
+google-cloud-bigquery
+db-dtypes
+pyarrow

@@ -1,0 +1,4 @@
+cloud-ingest-gcp-key.json
+__pycache__/
+.env
+*.csv
