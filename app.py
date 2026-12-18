@@ -1,3 +1,4 @@
+import os
 import time
 import numpy as np
 import pandas as pd
@@ -104,12 +105,12 @@ st.markdown(
 
 @st.cache_resource
 def get_gcp_clients():
-    try:
+    if os.path.exists(KEY_PATH):
+        creds = service_account.Credentials.from_service_account_file(KEY_PATH)
+    else:
         creds = service_account.Credentials.from_service_account_info(
             st.secrets["gcp_service_account"]
         )
-    except Exception:
-        creds = service_account.Credentials.from_service_account_file(KEY_PATH)
 
     storage_client = storage.Client(credentials=creds, project=PROJECT_ID)
     bq_client = bigquery.Client(credentials=creds, project=PROJECT_ID)
@@ -421,7 +422,7 @@ with tab_load:
 
     if st.button("🚀 Execute Cloud Load (GCS + BigQuery)", type="primary"):
         if storage_client is None or bq_client is None:
-            st.error("GCP clients are not connected. Check `cloud-ingest-gcp-key.json`.")
+            st.error("GCP clients are not connected. Check `cloud-ingest-gcp-key.json` or Streamlit Secrets.")
         else:
             with st.spinner("Staging file in Cloud Storage and loading into BigQuery..."):
                 t0 = time.time()
