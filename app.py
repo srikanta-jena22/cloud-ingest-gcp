@@ -9,7 +9,7 @@ from google.oauth2 import service_account
 # --- GCP CONFIGURATION ---
 KEY_PATH = "cloud-ingest-gcp-key.json"
 PROJECT_ID = "cloud-ingest-gcp"
-BUCKET_NAME = "cloud_ingest_bucket"
+BUCKET_NAME = "cloud-ingest-bucket"
 DATASET_ID = "cloud_ingest_data"
 TABLE_NAME = "uploaded_data"
 TABLE_ID = f"{PROJECT_ID}.{DATASET_ID}.{TABLE_NAME}"
@@ -25,7 +25,6 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-        /* Hide Streamlit's Deploy button */
         .stAppDeployButton {
             display: none;
         }
@@ -96,6 +95,18 @@ st.markdown(
             text-transform: uppercase;
             color: #2563eb;
             margin-bottom: 0.2rem;
+            div[data-testid="stMetric"] {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-top: 3px solid #3b82f6;
+            padding: 14px 18px;
+            border-radius: 10px;
+            color: #f8fafc;
+            }
+            div[data-testid="stMetric"] label,
+            div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+                color: #f8fafc !important;
+            }
         }
     </style>
     """,
